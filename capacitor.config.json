@@ -1,0 +1,11 @@
+{
+  "appId": "com.tfaraj.ios",
+  "appName": "TFARAJ",
+  "webDir": "TFARAJ/www",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#0a0a0f",
+    "allowsLinkPreview": false
+  }
+}

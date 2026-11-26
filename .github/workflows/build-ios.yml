@@ -1,0 +1,36 @@
+name: Build TFARAJ iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-14
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Unsigned iOS App via Xcodebuild
+        run: |
+          xcodebuild -project TFARAJ.xcodeproj \
+            -scheme TFARAJ \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            BUILD_DIR="build"
+
+      - name: Package Unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/TFARAJ.app Payload/
+          zip -r TFARAJ-unsigned.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TFARAJ-iOS-IPA
+          path: TFARAJ-unsigned.ipa
